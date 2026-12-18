@@ -8,15 +8,15 @@
 
 The **Piloterr Welcome to the Jungle Scraper API** lets you extract public data from Welcome to the Jungle as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Welcome to the Jungle Company API** — Welcome to the Jungle company profile: headcount, offices, sectors and website (100 credits).
-- **Welcome to the Jungle Search API** — Search Welcome to the Jungle jobs.
+- **Welcome to the Jungle Company API** — Welcome to the Jungle company API: get a company profile by slug, name or URL, with headcount, offices, sectors and website.
+- **Welcome to the Jungle Search API** — Search Welcome to the Jungle jobs by keyword or jobs URL, in French or English.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Welcome to the Jungle Company API](#welcome-to-the-jungle-company-api) | `/v2/welcometothejungle/company` | 100 | Welcome to the Jungle company profile |
-| [Welcome to the Jungle Search API](#welcome-to-the-jungle-search-api) | `/v2/welcometothejungle/search` | 100 | Search Welcome to the Jungle jobs. Returns offer cards and pagination (100 credits). |
+| [Welcome to the Jungle Company API](#welcome-to-the-jungle-company-api) | `/v2/welcometothejungle/company` | 100 | Welcome to the Jungle company API |
+| [Welcome to the Jungle Search API](#welcome-to-the-jungle-search-api) | `/v2/welcometothejungle/search` | 100 | Search Welcome to the Jungle jobs by keyword or jobs URL, in French or English. Returns 30 job offer cards per page with pagination. |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Welcome to the Jungle Company API
 
-Welcome to the Jungle company profile: headcount, offices, sectors and website (100 credits).
+Welcome to the Jungle company API: get a company profile by slug, name or URL, with headcount, offices, sectors and website.
 
 `GET | POST https://api.piloterr.com/v2/welcometothejungle/company` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -222,7 +222,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Welcome to the Jungle Search API
 
-Search Welcome to the Jungle jobs. Returns offer cards and pagination (100 credits).
+Search Welcome to the Jungle jobs by keyword or jobs URL, in French or English. Returns 30 job offer cards per page with pagination.
 
 `GET | POST https://api.piloterr.com/v2/welcometothejungle/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -421,6 +421,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
 - **One API key, hundreds of sources** — Welcome to the Jungle plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
+- **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
 ## FAQ
 
