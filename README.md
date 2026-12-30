@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Welcome to the Jungle Scraper API by Piloterr – scrape Welcome to the Jungle data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=welcometothejungle-scraper"><img src="images/banner.png" alt="Welcome to the Jungle Scraper API by Piloterr – scrape Welcome to the Jungle data as JSON" width="100%"></a>
 </p>
 
 # Welcome to the Jungle Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=welcometothejungle-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Welcome to the Jungle Scraper API** lets you extract public data from Welcome to the Jungle as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Welcome to the Jungle Company API** — Welcome to the Jungle company API: get a company profile by slug, name or URL, with headcount, offices, sectors and website.
-- **Welcome to the Jungle Search API** — Search Welcome to the Jungle jobs by keyword or jobs URL, in French or English.
+- **Welcome to the Jungle Company API** — Get a Welcome to the Jungle company profile by slug, name or URL: headcount, sectors, offices, website, links and gender equality index.
+- **Welcome to the Jungle Search API** — Search Welcome to the Jungle job offers by keyword or search URL, in French or English, with contract, salary, city, company and pagination.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Welcome to the Jungle Company API](#welcome-to-the-jungle-company-api) | `/v2/welcometothejungle/company` | 100 | Welcome to the Jungle company API |
-| [Welcome to the Jungle Search API](#welcome-to-the-jungle-search-api) | `/v2/welcometothejungle/search` | 100 | Search Welcome to the Jungle jobs by keyword or jobs URL, in French or English. Returns 30 job offer cards per page with pagination. |
+| [Welcome to the Jungle Company API](#welcome-to-the-jungle-company-api) | `/v2/welcometothejungle/company` | 100 | Get a Welcome to the Jungle company profile by slug, name or URL |
+| [Welcome to the Jungle Search API](#welcome-to-the-jungle-search-api) | `/v2/welcometothejungle/search` | 100 | Search Welcome to the Jungle job offers by keyword or search URL, in French or English, with contract, salary, city, company and pagination. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=welcometothejungle-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Welcome to the Jungle Company API
 
-Welcome to the Jungle company API: get a company profile by slug, name or URL, with headcount, offices, sectors and website.
+Get a Welcome to the Jungle company profile by slug, name or URL: headcount, sectors, offices, website, links and gender equality index.
 
 `GET | POST https://api.piloterr.com/v2/welcometothejungle/company` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,8 +55,8 @@ Welcome to the Jungle company API: get a company profile by slug, name or URL, w
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Slug, company name, or a Welcome to the Jungle company URL. |
-| `language` | string | — | fr (default) or en. en-gb and en-us count as en. Chooses the language of the profile text and URL. |
+| `query` | string | ✅ | Company slug, company name, or a Welcome to the Jungle URL that contains /companies/. |
+| `language` | string | — | fr (default) or en; en-gb and en-us count as en. Selects the language of the profile text and URL. |
 
 ### Python example
 
@@ -147,7 +147,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.welcometothejungle.com/fr/companies/alan",
+  "url": "https://www.welcometothejungle.com/en/companies/alan",
   "name": "Alan",
   "slug": "alan",
   "links": [
@@ -170,6 +170,15 @@ Example response from the API reference, abridged — real values depend on the 
       "zip_code": "75010",
       "longitude": 2.36335,
       "is_headquarter": true
+    },
+    {
+      "city": "Brussels",
+      "address": "Brussels",
+      "country": "BE",
+      "latitude": 50.84439,
+      "zip_code": "1000",
+      "longitude": 4.35609,
+      "is_headquarter": false
     }
   ],
   "sectors": [
@@ -183,8 +192,8 @@ Example response from the API reference, abridged — real values depend on the 
   "cover_url": "https://cdn-images.welcometothejungle.com/LsvS1ejrz95JwWILFuMmUc65SMuLrvkbdSw-kAU6kRk/rs:auto:2000:450/g:fp:0:0.5/q:85/czM6Ly93dHRqLXByb2…",
   "employees": 400,
   "reference": "0dgXRez",
-  "updated_at": "2026-10-27T15:35:19.451306Z",
-  "description": "**🐼Who we are** **Alan is the healthcare super-app offering personalised healthcare & wellbeing to our members.** Founded in 2016 by Jean…",
+  "updated_at": "2026-12-28T01:03:44.812195Z",
+  "description": "**🐼Who we are** **Alan is the healthcare super-app offering personalised healthcare & wellbeing to our members.** …",
   "equality_index": 92,
   "equality_index_year": 2025
 }
@@ -194,14 +203,14 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `name` | string |  |
-| `slug` | string |  |
-| `links[]` | object[] |  |
+| `url` | string | Profile URL in the requested language. |
+| `name` | string | Company name. |
+| `slug` | string | Identifier used in profile URLs. |
+| `links[]` | object[] | Links of the profile: kind and url. |
 | `links[].url` | string |  |
 | `links[].kind` | string |  |
-| `labels` | any[] |  |
-| `offices[]` | object[] |  |
+| `labels` | any[] | Labels attached to the profile. |
+| `offices[]` | object[] | Offices: city, country, address, zip_code, is_headquarter, latitude and longitude. |
 | `offices[].city` | string |  |
 | `offices[].address` | string |  |
 | `offices[].country` | string |  |
@@ -209,20 +218,20 @@ Example response from the API reference, abridged — real values depend on the 
 | `offices[].zip_code` | string |  |
 | `offices[].longitude` | number |  |
 | `offices[].is_headquarter` | boolean |  |
-| `sectors[]` | object[] |  |
+| `sectors[]` | object[] | Sectors: name and parent. |
 | `sectors[].name` | string |  |
 | `sectors[].parent` | string |  |
-| `website` | string |  |
-| `logo_url` | string |  |
-| `cover_url` | string |  |
-| `employees` | integer |  |
-| `reference` | string |  |
-| `updated_at` | string |  |
-| `description` | string |  |
+| `website` | string | Website given on the profile, or null. |
+| `logo_url` | string | Logo image URL, or null. |
+| `cover_url` | string | Cover image URL, or null. |
+| `employees` | integer | Number of employees, or null. |
+| `reference` | string | Welcome to the Jungle reference. |
+| `updated_at` | string | Last update of the profile. |
+| `description` | string | Profile text, or null. |
 
 ## Welcome to the Jungle Search API
 
-Search Welcome to the Jungle jobs by keyword or jobs URL, in French or English. Returns 30 job offer cards per page with pagination.
+Search Welcome to the Jungle job offers by keyword or search URL, in French or English, with contract, salary, city, company and pagination.
 
 `GET | POST https://api.piloterr.com/v2/welcometothejungle/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -230,9 +239,9 @@ Search Welcome to the Jungle jobs by keyword or jobs URL, in French or English. 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Job keyword or a Welcome to the Jungle jobs-search URL. |
-| `language` | string | — | fr (default) or en. en-gb and en-us count as en. A /fr/ or /en/ path in the URL overrides this. |
-| `page` | number | — | Page from 1, 30 offers. A page value already in the URL overrides this. |
+| `query` | string | ✅ | Job keyword, or a jobs-search URL of welcometothejungle.com that carries a query or q value. |
+| `language` | string | — | fr (default) or en; en-gb and en-us count as en. A /fr/ or /en/ path in the URL takes precedence. |
+| `page` | number | — | Page number from 1, 30 offers per page. A page value in the URL takes precedence. |
 
 ### Python example
 
@@ -326,30 +335,57 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.welcometothejungle.com/fr/companies/warren-walter/jobs/developpeur-senior-python-node-js-ia-llm-rag-machine-learning-freelanc…",
-      "city": "Paris",
-      "slug": "developpeur-senior-python-node-js-ia-llm-rag-machine-learning-freelance-h-f_paris",
-      "title": "Développeur Senior Python / Node.js – IA, LLM, RAG & Machine Learning Freelance (H/F)",
-      "remote": "partial",
+      "url": "https://www.welcometothejungle.com/fr/companies/edf/jobs/stage-developpement-robustesse-qualification-d-incertitudes-dans-la-librairie-py…",
+      "city": "Chatou",
+      "slug": "stage-developpement-robustesse-qualification-d-incertitudes-dans-la-librairie-python-precisio-edf-f-h_chatou",
+      "title": "STAGE-DEVELOPPEMENT, ROBUSTESSE, QUALIFICATION D'INCERTITUDES DANS LA LIBRAIRIE PYTHON PRECISIO-EDF F/H",
+      "remote": "unknown",
       "company": {
-        "name": "Warren Walter",
-        "slug": "warren-walter",
-        "logo_url": "https://cdn-images.welcometothejungle.com/fvPxjAqiAdHkDVgw0Wv2mGh7J1agohB0wDryhKh1vog/rs:auto:400/q:85/czM6Ly93dHRqLXByb2R1Y3Rpb24vdXBsb2…",
-        "reference": "9onX3U"
+        "name": "EDF",
+        "slug": "edf",
+        "logo_url": "https://cdn-images.welcometothejungle.com/ecRXuEuk7FqVKaQxzkr8OptgwkBB_2CYftFokmmv--g/rs:auto:400/q:85/czM6Ly93dHRqLXByb2R1Y3Rpb24vdXBsb2…",
+        "reference": "a8KoLro"
       },
       "country": "FR",
       "sectors": [
-        "Application mobile",
-        "Logiciels"
+        "Environnement / Développement durable",
+        "Energie"
       ],
-      "position": 1,
-      "reference": "51c6ad1d-9fe0-431e-9c42-566fef3a08f2",
-      "profession": "Développeur de logiciels",
-      "salary_max": 550,
-      "salary_min": 450,
-      "published_at": "2026-10-26T09:49:08Z",
-      "contract_type": "freelance",
-      "salary_period": "daily",
+      "position": 2,
+      "reference": "79852f1f-c22b-4148-997c-00e9fed7d462",
+      "profession": "Ingénieur logiciel",
+      "salary_max": 1582,
+      "salary_min": 1250,
+      "published_at": "2026-12-23T04:02:28Z",
+      "contract_type": "internship",
+      "salary_period": "monthly",
+      "salary_currency": "EUR"
+    },
+    {
+      "url": "https://www.welcometothejungle.com/fr/companies/web-atrio/jobs/consultant-e-python-flask-cdi-ou-freelance-full-remote",
+      "city": "Lyon",
+      "slug": "consultant-e-python-flask-cdi-ou-freelance-full-remote",
+      "title": "Consultant.e Python / IA – CDI",
+      "remote": "fulltime",
+      "company": {
+        "name": "Web-atrio",
+        "slug": "web-atrio",
+        "logo_url": "https://cdn-images.welcometothejungle.com/OT8xBdaDryNtkrGGUlFZyGlqRXEVg1k5oYGNHN5j0J0/rs:auto:400/q:85/czM6Ly93dHRqLXByb2R1Y3Rpb24vdXBsb2…",
+        "reference": "rwrrAc"
+      },
+      "country": "FR",
+      "sectors": [
+        "Logiciels",
+        "SaaS / Cloud Services"
+      ],
+      "position": 3,
+      "reference": "c3502d72-3937-402a-8bce-70ec5866ad58",
+      "profession": "Ingénieur en intelligence artificielle",
+      "salary_max": 48000,
+      "salary_min": 44000,
+      "published_at": "2026-12-24T15:06:37Z",
+      "contract_type": "full_time",
+      "salary_period": "yearly",
       "salary_currency": "EUR"
     }
   ],
@@ -358,7 +394,7 @@ Example response from the API reference, abridged — real values depend on the 
     "page": 1,
     "per_page": 30,
     "total_pages": 34,
-    "total_results": 6712
+    "total_results": 6678
   }
 }
 ```
@@ -367,7 +403,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Offers of the page: position, reference, title, slug, url, contract_type, remote, published_at, salary_min, salary_max, salary_currency, salary_period, city, co |
 | `results[].url` | string |  |
 | `results[].city` | string |  |
 | `results[].slug` | string |  |
@@ -385,7 +421,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].contract_type` | string |  |
 | `results[].salary_period` | string |  |
 | `results[].salary_currency` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next (URL of the following search page). |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -419,7 +455,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Welcome to the Jungle plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Welcome to the Jungle plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=welcometothejungle-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -435,7 +471,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/welcometothejungle/company` **100**, `/v2/welcometothejungle/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/welcometothejungle/company` **100**, `/v2/welcometothejungle/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=welcometothejungle-scraper) for plans.
 
 ### What data does the Welcome to the Jungle API return?
 
@@ -482,20 +518,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=welcometothejungle-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=welcometothejungle-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=welcometothejungle-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=welcometothejungle-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Welcome to the Jungle is a trademark of its respective owner. This repository is not affiliated with or endorsed by Welcome to the Jungle. Examples are released under the MIT license.</sub>

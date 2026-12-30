@@ -1,9 +1,9 @@
 # Welcome to the Jungle Scraper API – code examples
 
-Examples for every Welcome to the Jungle endpoint of the [Piloterr API](https://www.piloterr.com). Python and TypeScript examples are in the [main README](../README.md).
+Examples for every Welcome to the Jungle endpoint of the [Piloterr API](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=welcometothejungle-scraper). Python and TypeScript examples are in the [main README](../README.md).
 
 ```bash
-export PILOTERR_API_KEY="your-api-key"   # get one at https://app.piloterr.com
+export PILOTERR_API_KEY="your-api-key"   # get one at https://app.piloterr.com/register
 ```
 
 | Language | File | Run |
